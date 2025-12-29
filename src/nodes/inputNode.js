@@ -1,0 +1,44 @@
+// inputNode.js
+
+import { Position } from 'reactflow';
+import { BaseNode } from './BaseNode';
+
+export const InputNode = ({ id, data }) => {
+  const fields = [
+    {
+      name: 'inputName',
+      label: 'Name',
+      type: 'text',
+      defaultValue: id.replace('customInput-', 'input_')
+    },
+    {
+      name: 'inputType',
+      label: 'Type',
+      type: 'select',
+      defaultValue: 'Text',
+      options: [
+        { value: 'Text', label: 'Text' },
+        { value: 'File', label: 'File' }
+      ]
+    }
+  ];
+
+  const handles = [
+    {
+      type: 'source',
+      position: Position.Right,
+      id: `${id}-value`
+    }
+  ];
+
+  return (
+    <BaseNode
+      id={id}
+      data={data}
+      title="Input"
+      fields={fields}
+      handles={handles}
+      style={{ backgroundColor: '#e6fffa' }}
+    />
+  );
+}
